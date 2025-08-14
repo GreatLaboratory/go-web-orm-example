@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.title}}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .endpoint {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        .method {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .url {
+            font-family: monospace;
+            background: #e9ecef;
+            padding: 5px 10px;
+            border-radius: 3px;
+        }
+        pre {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            overflow-x: auto;
+        }
+        code {
+            background: #e9ecef;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        .example {
+            margin: 20px 0;
+        }
+        .example h3 {
+            color: #495057;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>사용자 관리 API</h1>
+        <p>다음 엔드포인트들을 사용할 수 있습니다:</p>
+        
+        <div class="endpoint">
+            <div class="method">GET</div>
+            <div class="url">/api/users</div>
+            <p>모든 사용자 조회</p>
+        </div>
+        
+        <div class="endpoint">
+            <div class="method">GET</div>
+            <div class="url">/api/users/:id</div>
+            <p>특정 사용자 조회</p>
+        </div>
+        
+        <div class="endpoint">
+            <div class="method">POST</div>
+            <div class="url">/api/users</div>
+            <p>새 사용자 생성</p>
+        </div>
+        
+        <div class="endpoint">
+            <div class="method">PUT</div>
+            <div class="url">/api/users/:id</div>
+            <p>사용자 정보 수정</p>
+        </div>
+        
+        <div class="endpoint">
+            <div class="method">DELETE</div>
+            <div class="url">/api/users/:id</div>
+            <p>사용자 삭제</p>
+        </div>
+
+        <div class="example">
+            <h3>POST /api/users 예시:</h3>
+            <pre><code>{
+  "name": "홍길동",
+  "email": "hong@example.com",
+  "age": 30
+}</code></pre>
+        </div>
+
+        <div class="example">
+            <h3>PUT /api/users/:id 예시:</h3>
+            <pre><code>{
+  "name": "홍길동",
+  "age": 31
+}</code></pre>
+        </div>
+
+        <div class="example">
+            <h3>응답 형식:</h3>
+            <pre><code>{
+  "success": true,
+  "message": "사용자가 성공적으로 생성되었습니다.",
+  "data": {
+    "id": 1,
+    "name": "홍길동",
+    "email": "hong@example.com",
+    "age": 30,
+    "created_at": "2024-01-01T00:00:00Z",
+    "updated_at": "2024-01-01T00:00:00Z"
+  }
+}</code></pre>
+        </div>
+
+        <div class="example">
+            <h3>curl 테스트 예시:</h3>
+            <pre><code># 모든 사용자 조회
+curl http://localhost:8080/api/users
+
+# 특정 사용자 조회
+curl http://localhost:8080/api/users/1
+
+# 새 사용자 생성
+curl -X POST http://localhost:8080/api/users \
+  -H "Content-Type: application/json" \
+  -d '{"name":"홍길동","email":"hong@example.com","age":30}'
+
+# 사용자 정보 수정
+curl -X PUT http://localhost:8080/api/users/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"홍길동","age":31}'
+
+# 사용자 삭제
+curl -X DELETE http://localhost:8080/api/users/1</code></pre>
+        </div>
+    </div>
+</body>
+</html>
